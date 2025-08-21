@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:upload="sap.m.upload">
+	<ResponsivePopover id="listPopover" showHeader="false" contentWidth="320px" contentHeight="400px">
+		<Page class="sapUiResponsivePadding--header" title="{/listPopover/title}">
+			<content>
+				<List visible="{= !${/listPopover/feed}}" items="{/listPopover/items}">
+					<StandardListItem title="{title}" description="{description}" info="{info}"/>
+				</List>
+				<List visible="{/listPopover/feed}" items="{/listPopover/items}">
+					<FeedListItem text="{title}" sender="{description}" showIcon="false" senderActive="false"/>
+				</List>
+			</content>
+			<footer>
+				<Toolbar>
+					<ToolbarSpacer/>
+					<Button text="Download" type="Emphasized" visible="{= !${/listPopover/feed}}" press="handleDownloadDetails"/>
+					<Button text="Close" press="handleCloseButton"/>
+				</Toolbar>
+			</footer>
+		</Page>
+	</ResponsivePopover>
+</core:FragmentDefinition>
